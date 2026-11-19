@@ -2,7 +2,7 @@
 
 **Développeur fullstack en reconversion, orientation DevOps**
 
-- 🎯 Je recherche une **alternance de 12 mois**, démarrage **de janvier à mai 2027**
+- 🎯 Je recherche une **alternance de 12 mois**, démarrage en **janvier, février, avril ou mai 2027**
 - 📍 Lyon, **full remote** ou mobilité France entière
 - 🎹 Ancien pianiste concertiste international
 
@@ -14,7 +14,7 @@ Pendant quinze ans, j'ai été pianiste concertiste : plus de 500 concerts en Fr
 
 Ce métier m'a appris trois choses qui servent tous les jours en développement : travailler seul pendant des mois sur un objectif lointain, livrer à la date prévue quoi qu'il arrive, et rester lucide sous pression.
 
-Je me forme aujourd'hui chez **Ada Tech School** (Lyon) et je prépare le titre **Concepteur développeur d'applications, RNCP niveau 6 (Bac+3/4)**, à valider en alternance, démarrage possible de janvier à mai 2027.
+Je me forme aujourd'hui chez **Ada Tech School** (Lyon) et je prépare le titre **Concepteur développeur d'applications, RNCP niveau 6 (Bac+3/4)**, à valider en alternance, démarrage en janvier, février, avril ou mai 2027.
 
 ---
 
@@ -122,7 +122,7 @@ Une équipe qui m'apprend sa technologie m'intéresse autant qu'une équipe qui 
 
 - **Rythme** : 4 jours en entreprise, le vendredi en formation à distance
 - **Contrat** : professionnalisation, 12 mois
-- **Démarrage** : de janvier à mai 2027
+- **Démarrage** : janvier, février, avril ou mai 2027
 
 ---
 
@@ -142,7 +142,7 @@ Une équipe qui m'apprend sa technologie m'intéresse autant qu'une équipe qui 
 
 **Career-changing fullstack developer, DevOps oriented**
 
-- 🎯 Looking for a **12-month apprenticeship** in France, starting **anytime between January and May 2027**
+- 🎯 Looking for a **12-month apprenticeship** in France, starting **in January, February, April or May 2027**
 - 📍 Based in Lyon, **fully remote** or open to relocation within France
 - 🎹 Former international concert pianist
 
@@ -152,7 +152,7 @@ For fifteen years I was a concert pianist: over 500 concerts in France and abroa
 
 That career taught me three things I use every day as a developer: working alone for months toward a distant goal, delivering on the agreed date no matter what, and staying clear-headed under pressure.
 
-I'm now training at **Ada Tech School** (Lyon), preparing a French RNCP level 6 qualification (equivalent to a Bachelor's degree) in application design and development, to be completed through an apprenticeship starting anytime between January and May 2027.
+I'm now training at **Ada Tech School** (Lyon), preparing a French RNCP level 6 qualification (equivalent to a Bachelor's degree) in application design and development, to be completed through an apprenticeship starting in January, February, April or May 2027.
 
 ### What I'm working on
 
@@ -205,7 +205,7 @@ A team that teaches me its own stack interests me as much as one already using m
 
 - **Schedule** : 4 days in the company, Fridays at school, remote
 - **Contract** : 12-month French apprenticeship (*contrat de professionnalisation*)
-- **Start** : anytime between January and May 2027
+- **Start** : January, February, April or May 2027
 
 ### Get in touch
 
