@@ -20,13 +20,15 @@ Je me forme aujourd'hui chez **Ada Tech School** (Lyon) et je prépare le titre 
 
 ## Ce sur quoi je travaille en ce moment
 
-Trois chantiers en parallèle, chacun sur un axe différent.
+Quatre chantiers en parallèle, chacun sur un axe différent.
 
 **Concevoir** : [financepilot](https://github.com/victormetral/financepilot), mon projet du titre RNCP. Refonte complète en repartant du besoin : utilisateurs interrogés, 38 user stories priorisées, modèle de données en trois niveaux, architecture décidée et écrite avant le code.
 
-**Exploiter** : [orchestra](https://github.com/victormetral/orchestra), ma plateforme de production personnelle, plus la spé DevOps / Opérations et Sécurité. Conteneurs, reverse proxy, supervision, et bientôt CI/CD et cloud. Une demi-heure par jour, une pull request par séance.
+**Exploiter** : [orchestra](https://github.com/victormetral/orchestra), ma plateforme de production personnelle, plus la spé DevOps / Opérations et Sécurité. Un VPS Debian que j'administre et que j'ai durci, conteneurs, reverse proxy, supervision, et le passage à l'infrastructure as code en cours. Une demi-heure par jour, une pull request par séance.
 
 **Élargir** : [Conservatoire polyglotte](https://github.com/victormetral/polyglotte), où j'apprends TypeScript, PHP, Java et Python en parallèle, notion par notion, pour raisonner en concepts plutôt qu'en syntaxe.
+
+**Automatiser** : [ai-support-agent](https://github.com/victormetral/ai-support-agent) et mes chaînes [n8n](https://github.com/victormetral/n8n-ai-lead-intake), où je construis des agents qui décident selon des règles écrites et rendent la main à un humain quand il le faut.
 
 ---
 
@@ -40,7 +42,7 @@ Application de finances personnelles : voir tous ses comptes au même endroit, *
 
 Ce dépôt documente la démarche autant que le code : 38 user stories estimées et priorisées, modèle de données conçu avant les tables, et un [ADR](https://github.com/victormetral/financepilot/blob/main/docs/adr/0001-architecture-de-base.md) qui compare quatre architectures avant d'en retenir une, client-serveur avec un back en couches, avec les conséquences assumées.
 
-> Conception terminée, socle technique en cours. Le code qui tourne est dans v0 ci-dessous.
+> Conception terminée, socle technique et chaîne de livraison en place, premières fonctionnalités en cours. Le code qui tourne est dans v0 ci-dessous.
 
 ### 🏦 [financepilot-v0](https://github.com/victormetral/financepilot-v0) : la première version, fonctionnelle
 
@@ -52,11 +54,27 @@ Sécurité applicative : cookie `httpOnly`, helmet, CORS restreint, limitation d
 
 ### 🎼 [orchestra](https://github.com/victormetral/orchestra) : plateforme de production personnelle
 
-`Docker` · `Docker Compose` · `Caddy` · `Uptime Kuma` · `Linux`
+`Debian` · `Docker` · `Docker Compose` · `Nginx` · `Ansible` · `Uptime Kuma` · `Linux`
 
 Mes autres projets montrent que je sais **construire** des applications. Celui-ci montre que je sais les **faire tourner** : déployer, superviser, sécuriser, et réparer quand ça casse.
 
-Trajectoire en sept phases, du local au VPS puis au cloud. Chaque choix structurant est consigné dans un ADR, chaque séance donne une branche et une pull request.
+Un VPS Debian 13 en service, que j'administre et que j'ai durci : clés SSH seules, pare-feu, mises à jour et redémarrage automatiques, domaine et DNS en propre, et un runbook qui permet de reconstruire le serveur sans aide. Les gestes de ce runbook passent en Ansible sur un labo Debian, pour que l'installation du serveur devienne du code.
+
+Trajectoire en sept phases, du local au cloud. Chaque choix structurant est consigné dans un ADR, chaque séance donne une branche et une pull request.
+
+### 🤖 [ai-support-agent](https://github.com/victormetral/ai-support-agent) : un agent qui décide avant de rédiger
+
+`Python` · `FastAPI` · `API Claude` · `Docker`
+
+Un agent de support client pour une boutique en ligne : il trie le message, décide quoi en faire, et rédige à partir des seules règles du marchand. Politique de décision écrite règle par règle, refus, escalade ou validation humaine, défenses contre l'injection de consignes, et interdiction d'écrire un chiffre qui ne vient pas d'une source citée. Lecture seule sur l'API de commandes, avec vérification que l'expéditeur est bien le client. Six ADR, tests pytest, intégration continue.
+
+Côté chaînes : [n8n-ai-lead-intake](https://github.com/victormetral/n8n-ai-lead-intake), entrée de prospects qualifiée en JSON strict, fiche CRM créée, approbation dans Slack avant tout envoi, relance automatique. Et [n8n-health-check](https://github.com/victormetral/n8n-health-check), une revue de sécurité et de sauvegarde pour un n8n auto-hébergé.
+
+### 🏺 [PotterPilot](https://github.com/yocswar/lovelace-ceramique) : suivi de production en équipe
+
+`PHP 8` · `PostgreSQL` · `React` · `Docker`
+
+Application de suivi de production pour ateliers de céramique, projet d'équipe à six. J'y ai construit le backend en MVC : classes de modèle, de vue et de contrôleur sous namespaces, PDO injecté par constructeur, transactions pour qu'une commande ne reste jamais à moitié créée en base. J'ai écrit les routes de l'API et le front React qui les consomme.
 
 ### 🐳 [defi-dockerfile](https://github.com/victormetral/defi-dockerfile) : conteneurisation et sécurité
 
@@ -66,13 +84,13 @@ Conteneuriser une application sans la connaître à l'avance. Le [rapport](https
 
 Résultat : image sans dépendance inutile, aucun secret embarqué, application lancée avec un utilisateur non privilégié.
 
-Voir aussi [defi-reseau-rapport](https://github.com/victormetral/defi-reseau-rapport) : six défis réseau documentés, de l'adressage aux ports exposés.
+Voir aussi [defi-livraison-securisee](https://github.com/victormetral/defi-livraison-securisee) : secrets sortis du code, audit de dépendances bloquant en CI, image analysée par Trivy et publiée seulement si l'analyse passe. Et [defi-reseau-rapport](https://github.com/victormetral/defi-reseau-rapport) : six défis réseau documentés, de l'adressage aux ports exposés.
 
 ### 🎹 [Conservatoire polyglotte](https://github.com/victormetral/polyglotte) : un concept, quatre langages
 
-`TypeScript` · `PHP` · `Java` · `Python` · `React` · `Linux`
+`TypeScript` · `PHP` · `Java` · `Python` · `Symfony` · `Spring Boot` · `FastAPI` · `Linux`
 
-Chaque notion est travaillée dans les quatre langages à la suite, avec une étude React et un exercice Linux. L'idée : voir ce qui est un vrai concept et ce qui n'est qu'une particularité de syntaxe.
+Chaque notion est travaillée dans les quatre langages à la suite, avec une étude React et un exercice Linux. L'idée : voir ce qui est un vrai concept et ce qui n'est qu'une particularité de syntaxe. Six séances livrées et taguées, et une pièce maîtresse : la même API construite quatre fois, en Express, Symfony, Spring Boot et FastAPI, sur une seule base PostgreSQL.
 
 ### 🗺️ [devparis-radar-react](https://github.com/victormetral/devparis-radar-react) : démo en ligne
 
@@ -92,19 +110,20 @@ Exploration des lieux tech de Paris via l'API OpenData : recherche, filtres, pag
 
 **Je les utilise aujourd'hui**
 
-- **Frontend** : React, JavaScript ES6+, Vite, HTML5, CSS3, responsive
-- **Backend** : Node.js, Express, API REST, authentification JWT, architecture en couches, Swagger
-- **Données** : PostgreSQL, SQL sans ORM, modélisation relationnelle (Merise, UML), migrations réversibles
-- **Conteneurs et CI/CD** : Docker, Docker Compose, GitHub Actions, GitHub Container Registry, Linux
-- **Tests** : Vitest, Jest, Playwright, scripts d'intégration bash
+- **Frontend** : TypeScript, React, Angular, JavaScript ES6+, Vite, HTML5, CSS3, responsive
+- **Backend** : Node.js, NestJS, Express, PHP 8, API REST, authentification JWT, architecture en couches, Swagger
+- **Données** : PostgreSQL, Prisma, SQL sans ORM, modélisation relationnelle (Merise, UML), migrations réversibles
+- **Conteneurs et CI/CD** : Docker, Docker Compose, GitHub Actions, GitHub Container Registry, Linux, reverse proxy, supervision
+- **IA** : API Claude, agents de décision, sorties JSON structurées, recherche BM25, garde-fous contre l'injection de consignes, n8n
+- **Tests** : Vitest, Jest, Playwright, pytest, scripts d'intégration bash
 - **Sécurité applicative** : cookie httpOnly, helmet, CORS restreint, limitation de requêtes, requêtes paramétrées
 - **Méthode** : Git, pull requests, ADR, user stories, sprints
 
 **Je les apprends en ce moment**
 
-TypeScript, Angular, NestJS, Prisma, PHP, Java, Python, reverse proxy et supervision.
+Java et Python.
 
-**Mes prochaines étapes** : cloud, infrastructure as code, Kubernetes, cybersécurité. Ce ne sont pas encore des acquis, et je préfère le dire.
+**Mes prochaines étapes** : cloud, Kubernetes, cybersécurité. L'infrastructure as code commence maintenant, avec Ansible sur mon labo Debian. Ce ne sont pas encore des acquis, et je préfère le dire.
 
 ---
 
@@ -156,21 +175,25 @@ I'm now training at **Ada Tech School** (Lyon), preparing a French RNCP level 6 
 
 ### What I'm working on
 
-Three parallel tracks, each on a different axis.
+Four parallel tracks, each on a different axis.
 
 **Designing** : [financepilot](https://github.com/victormetral/financepilot), my qualification project. A full rewrite starting from user needs: interviews, 38 prioritised user stories, a three-level data model, and the architecture decided and written down before any code.
 
-**Operating** : [orchestra](https://github.com/victormetral/orchestra), my personal production platform, alongside a DevOps / Operations & Security specialisation. Containers, reverse proxy, monitoring, then CI/CD and cloud. Half an hour a day, one pull request per session.
+**Operating** : [orchestra](https://github.com/victormetral/orchestra), my personal production platform, alongside a DevOps / Operations & Security specialisation. A Debian VPS I administer and have hardened, containers, reverse proxy, monitoring, and a move to infrastructure as code under way. Half an hour a day, one pull request per session.
 
 **Broadening** : [Conservatoire polyglotte](https://github.com/victormetral/polyglotte), learning TypeScript, PHP, Java and Python in parallel, concept by concept.
 
+**Automating** : [ai-support-agent](https://github.com/victormetral/ai-support-agent) and my [n8n](https://github.com/victormetral/n8n-ai-lead-intake) pipelines, where I build agents that decide from written rules and hand back to a human when they should.
+
 ### Projects
 
-- **[financepilot](https://github.com/victormetral/financepilot)** : personal finance app, **no bank connection**: manual entry or PDF statement import parsed in the browser. The repository documents the method as much as the code: 38 estimated user stories, a data model designed before the tables, and an [ADR](https://github.com/victormetral/financepilot/blob/main/docs/adr/0001-architecture-de-base.md) comparing four architectures before settling on a layered client-server design. TypeScript, NestJS, PostgreSQL, Prisma, Angular. *Design complete, technical foundation in progress.*
+- **[financepilot](https://github.com/victormetral/financepilot)** : personal finance app, **no bank connection**: manual entry or PDF statement import parsed in the browser. The repository documents the method as much as the code: 38 estimated user stories, a data model designed before the tables, and an [ADR](https://github.com/victormetral/financepilot/blob/main/docs/adr/0001-architecture-de-base.md) comparing four architectures before settling on a layered client-server design. TypeScript, NestJS, PostgreSQL, Prisma, Angular. *Design complete, technical foundation and delivery pipeline in place, first features under way.*
 - **[financepilot-v0](https://github.com/victormetral/financepilot-v0)** : the first, working version. Accounts, transactions, budgets, savings goals and recurring transactions with idempotent scheduling. **59 unit tests and 5 integration scripts** running on every push. React, Node.js, Express, PostgreSQL, Docker.
-- **[orchestra](https://github.com/victormetral/orchestra)** : personal production platform. My other projects show I can *build* applications; this one shows I can *run* them. Seven phases from local to VPS to cloud, every structural choice recorded as an ADR.
-- **[defi-dockerfile](https://github.com/victormetral/defi-dockerfile)** : containerising an unfamiliar application. The [report](https://github.com/victormetral/defi-dockerfile/blob/main/RAPPORT.md) covers the investigation, each decision and the rejected alternatives. No unnecessary dependencies, no embedded secrets, non-root execution. See also [defi-reseau-rapport](https://github.com/victormetral/defi-reseau-rapport): six documented networking challenges.
-- **[Conservatoire polyglotte](https://github.com/victormetral/polyglotte)** : one concept, four languages, plus a React étude and a Linux exercise each time. Telling real concepts apart from mere syntax.
+- **[orchestra](https://github.com/victormetral/orchestra)** : personal production platform. My other projects show I can *build* applications; this one shows I can *run* them. A Debian 13 VPS in service, hardened, with its own domain and DNS, and a runbook now being turned into Ansible. Seven phases from local to cloud, every structural choice recorded as an ADR.
+- **[ai-support-agent](https://github.com/victormetral/ai-support-agent)** : a customer support agent that triages, decides and only then drafts, from the merchant's own rules alone. A written decision policy, refuse, escalate or ask for human approval, prompt-injection guardrails, and no figure that is not in a cited source. Read-only order lookup with identity checking. Six ADRs, pytest, CI. See also [n8n-ai-lead-intake](https://github.com/victormetral/n8n-ai-lead-intake): inbound leads qualified as strict JSON, a CRM record, Slack approval before anything is sent.
+- **[PotterPilot](https://github.com/yocswar/lovelace-ceramique)** : production tracking for ceramics workshops, a six-person team project. I built the PHP backend in MVC: namespaced model, view and controller classes, PDO injected through the constructor, transactions so an order is never half-created. I wrote the API routes and the React front end that consumes them.
+- **[defi-dockerfile](https://github.com/victormetral/defi-dockerfile)** : containerising an unfamiliar application. The [report](https://github.com/victormetral/defi-dockerfile/blob/main/RAPPORT.md) covers the investigation, each decision and the rejected alternatives. No unnecessary dependencies, no embedded secrets, non-root execution. See also [defi-livraison-securisee](https://github.com/victormetral/defi-livraison-securisee): secrets taken out of the code, a blocking dependency audit in CI, an image scanned by Trivy and published only if the scan passes. And [defi-reseau-rapport](https://github.com/victormetral/defi-reseau-rapport): six documented networking challenges.
+- **[Conservatoire polyglotte](https://github.com/victormetral/polyglotte)** : one concept, four languages, plus a React étude and a Linux exercise each time. Six sessions shipped and tagged, and the same API built four times, in Express, Symfony, Spring Boot and FastAPI, on a single PostgreSQL database.
 - **[devparis-radar-react](https://github.com/victormetral/devparis-radar-react)** : Paris tech venues explorer built on OpenData: search, filters, pagination, interactive map. Vitest tests, ARIA accessibility. [Live demo](https://devparis-radar-react.netlify.app)
 
 *Other training projects*: [todo-app](https://github.com/victormetral/todo-app) (containerised app with a CI/CD pipeline), [adapi](https://github.com/victormetral/adapi) (REST API documented with Swagger), [adatabase](https://github.com/victormetral/adatabase) (relational database modelled with Merise).
@@ -179,17 +202,18 @@ Three parallel tracks, each on a different axis.
 
 **Using today**
 
-- **Frontend** : React, JavaScript ES6+, Vite, HTML5, CSS3, responsive
-- **Backend** : Node.js, Express, REST APIs, JWT authentication, layered architecture, Swagger
-- **Data** : PostgreSQL, raw SQL, relational modelling, reversible migrations
-- **Containers and CI/CD** : Docker, Docker Compose, GitHub Actions, GitHub Container Registry, Linux
-- **Testing** : Vitest, Jest, Playwright, bash integration scripts
+- **Frontend** : TypeScript, React, Angular, JavaScript ES6+, Vite, HTML5, CSS3, responsive
+- **Backend** : Node.js, NestJS, Express, PHP 8, REST APIs, JWT authentication, layered architecture, Swagger
+- **Data** : PostgreSQL, Prisma, raw SQL, relational modelling, reversible migrations
+- **Containers and CI/CD** : Docker, Docker Compose, GitHub Actions, GitHub Container Registry, Linux, reverse proxy, monitoring
+- **AI** : Claude API, decision-making agents, structured JSON output, BM25 retrieval, prompt-injection guardrails, n8n
+- **Testing** : Vitest, Jest, Playwright, pytest, bash integration scripts
 - **Application security** : httpOnly cookies, helmet, restricted CORS, rate limiting, parameterised queries
 - **Method** : Git, pull requests, ADRs, user stories, sprints
 
-**Learning right now** : TypeScript, Angular, NestJS, Prisma, PHP, Java, Python, reverse proxies and monitoring.
+**Learning right now** : Java and Python.
 
-**Next** : cloud, infrastructure as code, Kubernetes, cybersecurity. Not skills yet, and I'd rather say so.
+**Next** : cloud, Kubernetes, cybersecurity. Infrastructure as code starts now, with Ansible on my Debian lab. Not skills yet, and I'd rather say so.
 
 ### What I'm looking for
 
