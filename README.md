@@ -34,7 +34,10 @@ Quatre chantiers en parallèle, chacun sur un axe différent.
 
 ## Mes projets
 
-### 🧭 [financepilot](https://github.com/victormetral/financepilot) : projet du titre RNCP 6
+<details>
+<summary>🧭 [financepilot](https://github.com/victormetral/financepilot) : projet du titre RNCP 6</summary>
+
+<br>
 
 `TypeScript` · `NestJS` · `PostgreSQL` · `Prisma` · `Angular`
 
@@ -44,7 +47,12 @@ Ce dépôt documente la démarche autant que le code : 38 user stories estimées
 
 > Conception terminée, socle technique et chaîne de livraison en place, premières fonctionnalités en cours. Le code qui tourne est dans v0 ci-dessous.
 
-### 🏦 [financepilot-v0](https://github.com/victormetral/financepilot-v0) : la première version, fonctionnelle
+</details>
+
+<details>
+<summary>🏦 [financepilot-v0](https://github.com/victormetral/financepilot-v0) : la première version, fonctionnelle</summary>
+
+<br>
 
 `React` · `Node.js` · `Express` · `PostgreSQL` · `Docker`
 
@@ -52,7 +60,12 @@ Comptes, transactions, budgets, objectifs d'épargne et transactions récurrente
 
 Sécurité applicative : cookie `httpOnly`, helmet, CORS restreint, limitation de requêtes, requêtes paramétrées.
 
-### 🎼 [orchestra](https://github.com/victormetral/orchestra) : plateforme de production personnelle
+</details>
+
+<details>
+<summary>🎼 [orchestra](https://github.com/victormetral/orchestra) : plateforme de production personnelle</summary>
+
+<br>
 
 `Debian` · `Docker` · `Docker Compose` · `Nginx` · `Ansible` · `Uptime Kuma` · `Linux`
 
@@ -62,7 +75,12 @@ Un VPS Debian 13 en service, que j'administre et que j'ai durci : clés SSH seul
 
 Trajectoire en sept phases, du local au cloud. Chaque choix structurant est consigné dans un ADR, chaque séance donne une branche et une pull request.
 
-### 🤖 [ai-support-agent](https://github.com/victormetral/ai-support-agent) : un agent qui décide avant de rédiger
+</details>
+
+<details>
+<summary>🤖 [ai-support-agent](https://github.com/victormetral/ai-support-agent) : un agent qui décide avant de rédiger</summary>
+
+<br>
 
 `Python` · `FastAPI` · `API Claude` · `Docker`
 
@@ -70,13 +88,27 @@ Un agent de support client pour une boutique en ligne : il trie le message, déc
 
 Côté chaînes : [n8n-ai-lead-intake](https://github.com/victormetral/n8n-ai-lead-intake), entrée de prospects qualifiée en JSON strict, fiche CRM créée, approbation dans Slack avant tout envoi, relance automatique. Et [n8n-health-check](https://github.com/victormetral/n8n-health-check), une revue de sécurité et de sauvegarde pour un n8n auto-hébergé.
 
-### 🏺 [PotterPilot](https://github.com/yocswar/lovelace-ceramique) : suivi de production en équipe
+</details>
+
+<details>
+<summary>🏺 [PotterPilot](https://github.com/yocswar/lovelace-ceramique) : suivi de production en équipe</summary>
+
+<br>
 
 `PHP 8` · `PostgreSQL` · `React` · `Docker`
 
 Application de suivi de production pour ateliers de céramique, projet d'équipe à six. J'y ai construit le backend en MVC : classes de modèle, de vue et de contrôleur sous namespaces, PDO injecté par constructeur, transactions pour qu'une commande ne reste jamais à moitié créée en base. J'ai écrit les routes de l'API et le front React qui les consomme.
 
-### 🐳 [defi-dockerfile](https://github.com/victormetral/defi-dockerfile) : conteneurisation et sécurité
+**Mon rôle : la base de données et le tableau de suivi.** Le modèle relationnel et ses contraintes, les neuf étapes de l'atelier, un jeu de 30 commandes. La page d'accueil en Kanban, le passage d'une pièce à l'étape suivante, la recréation d'une pièce perdue. Puis les tests unitaires du back, et les tests du front sur la connexion, la création de commande et l'ajout de pièce.
+
+[Mes 7 pull requests sur le dépôt](https://github.com/yocswar/lovelace-ceramique/pulls?q=is%3Apr+author%3Avictormetral)
+
+</details>
+
+<details>
+<summary>🐳 [defi-dockerfile](https://github.com/victormetral/defi-dockerfile) : conteneurisation et sécurité</summary>
+
+<br>
 
 `Docker` · `Node.js`
 
@@ -86,19 +118,31 @@ Résultat : image sans dépendance inutile, aucun secret embarqué, application 
 
 Voir aussi [defi-livraison-securisee](https://github.com/victormetral/defi-livraison-securisee) : secrets sortis du code, audit de dépendances bloquant en CI, image analysée par Trivy et publiée seulement si l'analyse passe. Et [defi-reseau-rapport](https://github.com/victormetral/defi-reseau-rapport) : six défis réseau documentés, de l'adressage aux ports exposés.
 
-### 🎹 [Conservatoire polyglotte](https://github.com/victormetral/polyglotte) : un concept, quatre langages
+</details>
+
+<details>
+<summary>🎹 [Conservatoire polyglotte](https://github.com/victormetral/polyglotte) : un concept, quatre langages</summary>
+
+<br>
 
 `TypeScript` · `PHP` · `Java` · `Python` · `Symfony` · `Spring Boot` · `FastAPI` · `Linux`
 
 Chaque notion est travaillée dans les quatre langages à la suite, avec une étude React et un exercice Linux. L'idée : voir ce qui est un vrai concept et ce qui n'est qu'une particularité de syntaxe. Six séances livrées et taguées, et une pièce maîtresse : la même API construite quatre fois, en Express, Symfony, Spring Boot et FastAPI, sur une seule base PostgreSQL.
 
-### 🗺️ [devparis-radar-react](https://github.com/victormetral/devparis-radar-react) : démo en ligne
+</details>
+
+<details>
+<summary>🗺️ [devparis-radar-react](https://github.com/victormetral/devparis-radar-react) : démo en ligne</summary>
+
+<br>
 
 `React` · `Vite` · `Leaflet`
 
 Exploration des lieux tech de Paris via l'API OpenData : recherche, filtres, pagination, carte interactive. Tests Vitest, accessibilité ARIA.
 
 👉 **[Voir la démo](https://devparis-radar-react.netlify.app)**
+
+</details>
 
 ---
 
@@ -123,7 +167,7 @@ Exploration des lieux tech de Paris via l'API OpenData : recherche, filtres, pag
 
 Java et Python.
 
-**Mes prochaines étapes** : cloud, Kubernetes, cybersécurité. L'infrastructure as code commence maintenant, avec Ansible sur mon labo Debian. Ce ne sont pas encore des acquis, et je préfère le dire.
+**Mes prochaines étapes** : cloud, Kubernetes, cybersécurité. L'infrastructure as code commence maintenant, avec Ansible sur mon labo Debian.
 
 ---
 
@@ -142,6 +186,57 @@ Une équipe qui m'apprend sa technologie m'intéresse autant qu'une équipe qui 
 - **Rythme** : 4 jours en entreprise, le vendredi en formation à distance
 - **Contrat** : professionnalisation, 12 mois
 - **Démarrage** : janvier, février, avril ou mai 2027
+
+---
+
+## Les questions qu'on me pose
+
+<details>
+<summary><b>Pourquoi le développement, et pourquoi maintenant ?</b></summary>
+
+<br>
+
+Quinze ans de scène m'ont appris à travailler des mois sur quelque chose qui n'est pas encore bon, et à entendre ce qui ne va pas sans le prendre pour moi. Le développement demande la même chose, avec une différence qui compte : ce que j'écris, d'autres s'en servent, et ça se vérifie. J'y reviens maintenant parce que c'est maintenant que je peux construire une deuxième carrière longue.
+
+</details>
+
+<details>
+<summary><b>Comment se passera ton alternance ?</b></summary>
+
+<br>
+
+Un contrat de professionnalisation de douze mois pour le titre Concepteur développeur d'applications, à Ada Tech School. Quatre jours par semaine en entreprise, le vendredi en formation à distance. Démarrage en janvier, février, avril ou mai 2027, je m'adapte au calendrier de l'entreprise. À la suite, le parcours peut se prolonger par deux ans d'Expert en architecture et développement logiciel, ou déboucher sur un poste classique.
+
+</details>
+
+<details>
+<summary><b>Comment travailles-tu en équipe ?</b></summary>
+
+<br>
+
+Sur PotterPilot, projet à six, j'ai ouvert sept pull requests, toutes relues avant fusion. Demander une modification sans braquer, en recevoir sans se braquer : j'ai joué quinze ans en trio, on y passe des heures à se dire que ce n'est pas encore juste et personne ne le prend pour soi. C'est le même geste.
+
+</details>
+
+<details>
+<summary><b>Tu développes avec une IA : qu'est-ce que tu fais toi-même ?</b></summary>
+
+<br>
+
+Je travaille avec un agent, et je signe mes commits. Les décisions sont à moi : la conception, le modèle de données pensé avant les tables, seize décisions d'architecture écrites et datées, la revue de chaque pull request avant fusion. L'agent prend la configuration, le code répétitif et une relecture de plus. Ce que je ne laisse pas passer, c'est une ligne que je ne saurais pas défendre.
+
+Et je construis des agents, pas seulement avec eux : voir ai-support-agent plus haut, avec sa politique de décision écrite règle par règle et l'interdiction d'écrire un chiffre absent des sources.
+
+</details>
+
+<details>
+<summary><b>Quelle entreprise cherches-tu ?</b></summary>
+
+<br>
+
+Une équipe où quelqu'un relit mon code et me dit pourquoi. Je suis à Lyon et je déménage là où l'alternance sera, le télétravail total me va. Hors Île-de-France pour un poste sur site.
+
+</details>
 
 ---
 
@@ -213,7 +308,7 @@ Four parallel tracks, each on a different axis.
 
 **Learning right now** : Java and Python.
 
-**Next** : cloud, Kubernetes, cybersecurity. Infrastructure as code starts now, with Ansible on my Debian lab. Not skills yet, and I'd rather say so.
+**Next** : cloud, Kubernetes, cybersecurity. Infrastructure as code starts now, with Ansible on my Debian lab.
 
 ### What I'm looking for
 
