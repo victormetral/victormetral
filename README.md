@@ -45,6 +45,8 @@ Application de finances personnelles : voir tous ses comptes au même endroit, *
 
 Ce dépôt documente la démarche autant que le code : 38 user stories estimées et priorisées, modèle de données conçu avant les tables, et un [ADR](https://github.com/victormetral/financepilot/blob/main/docs/adr/0001-architecture-de-base.md) qui compare quatre architectures avant d'en retenir une, client-serveur avec un back en couches, avec les conséquences assumées.
 
+La sécurité y est traitée comme un référentiel, pas comme une intention. L'OWASP ASVS 5.0 passé une par une sur ses 232 exigences : vingt faites, cent dix-sept décidées, le reste placé dans le plan, six écartées avec leur justification écrite, et le numéro d'exigence cité dans la décision d'architecture qui lui correspond. Dans le code, Argon2id, un jeton opaque révocable côté serveur plutôt qu'un JWT, la vérification des mots de passe compromis, un délai croissant après cinq échecs, et un 404 plutôt qu'un 403 sur la donnée d'autrui. Dans la chaîne de livraison, CodeQL, des images scannées par Trivy et publiées signées avec leur SBOM, gitleaks en pre-commit et des commits signés.
+
 > Conception terminée, socle technique et chaîne de livraison en place, premières fonctionnalités en cours. Le code qui tourne est dans v0 ci-dessous.
 
 </details>
@@ -160,14 +162,14 @@ Exploration des lieux tech de Paris via l'API OpenData : recherche, filtres, pag
 - **Conteneurs et CI/CD** : Docker, Docker Compose, GitHub Actions, GitHub Container Registry, Linux, reverse proxy, supervision
 - **IA** : API Claude, agents de décision, sorties JSON structurées, recherche BM25, garde-fous contre l'injection de consignes, n8n
 - **Tests** : Vitest, Jest, Playwright, pytest, scripts d'intégration bash
-- **Sécurité applicative** : cookie httpOnly, helmet, CORS restreint, limitation de requêtes, requêtes paramétrées
+- **Sécurité applicative** : OWASP ASVS 5.0 appliqué exigence par exigence, Argon2id, jeton opaque révocable côté serveur, vérification des mots de passe compromis, cookie httpOnly Secure SameSite strict, CORS restreint, limitation de requêtes, requêtes paramétrées
 - **Méthode** : Git, pull requests, ADR, user stories, sprints
 
 **Je les apprends en ce moment**
 
 Java et Python.
 
-**Mes prochaines étapes** : cloud, Kubernetes, cybersécurité. L'infrastructure as code commence maintenant, avec Ansible sur mon labo Debian.
+**Mes prochaines étapes** : cloud, Kubernetes, et la sécurité des infrastructures. L'infrastructure as code commence maintenant, avec Ansible sur mon labo Debian.
 
 ---
 
@@ -303,12 +305,12 @@ Four parallel tracks, each on a different axis.
 - **Containers and CI/CD** : Docker, Docker Compose, GitHub Actions, GitHub Container Registry, Linux, reverse proxy, monitoring
 - **AI** : Claude API, decision-making agents, structured JSON output, BM25 retrieval, prompt-injection guardrails, n8n
 - **Testing** : Vitest, Jest, Playwright, pytest, bash integration scripts
-- **Application security** : httpOnly cookies, helmet, restricted CORS, rate limiting, parameterised queries
+- **Application security** : OWASP ASVS 5.0 applied requirement by requirement, Argon2id, server-side revocable opaque token, breached-password checks, httpOnly Secure SameSite strict cookies, restricted CORS, rate limiting, parameterised queries
 - **Method** : Git, pull requests, ADRs, user stories, sprints
 
 **Learning right now** : Java and Python.
 
-**Next** : cloud, Kubernetes, cybersecurity. Infrastructure as code starts now, with Ansible on my Debian lab.
+**Next** : cloud, Kubernetes, and infrastructure security. Infrastructure as code starts now, with Ansible on my Debian lab.
 
 ### What I'm looking for
 
